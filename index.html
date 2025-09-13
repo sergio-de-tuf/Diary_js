@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="main.css">
+    <title>Ежедневник</title>
+</head>
+<body>
+    <div class="app-container">
+        <div class="clock-container">
+            <div id="clock" class="clock"></div>
+        </div>
+        <div class="container">
+            <h1>Ежедневник</h1>
+            <div class="input-section">
+                <input type="text" id="taskInput" placeholder="Введите задачу...">
+                <input type="date" id="taskDate">
+                <button id="addTaskBtn">Добавить задачу</button>
+            </div>
+        </div>
+        <div class="today-tasks">
+            <h2>Задачи на сегодня</h2>
+            <ul id="todayTaskList"></ul>
+            <p id="noTasksMessage" class="no-tasks">На сегодня дел не намечено</p>
+        </div>
+        <div class="task-list">
+            <h2>Все задачи</h2>
+            <div id="taskList"></div>
+        </div>
+        <div class="calendar container">
+            <div class="calendar-header">
+                <button id="prevMonth">&lArr;</button>
+                <h2 id="currentMonth"></h2>
+                <button id="nextMonth">&rArr;</button>
+            </div>
+            <div id="calendarGrid"></div>
+        </div>
+    </div>
+    <!-- Модальное окно для добавления задач на выбранную дату -->
+    <div id="dateModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Задачи на <span id="selectedDate"></span></h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="input-section">
+                <input type="text" id="modalTaskInput" placeholder="Введите задачу...">
+                <button id="modalAddTaskBtn">Добавить задачу</button>
+            </div>
+            <div id="modalTaskList"></div>
+        </div>
+    </div>
+    <!-- Модальное окно для переноса задачи -->
+    <div id="moveModal" class="move-modal">
+        <div class="move-modal-content">
+            <div class="modal-header">
+                <h2>Перенести задачу</h2>
+                <span class="close">&times;</span>
+            </div>
+            <p>Выберите новую дату для задачи:</p>
+            <input type="date" id="moveDate">
+            <div class="modal-actions">
+                <button class="modal-btn cancel-btn" id="cancelMove">Отмена</button>
+                <button class="modal-btn confirm-btn" id="confirmMove">Перенести</button>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
